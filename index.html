@@ -281,8 +281,29 @@ h3{font-size:clamp(1.45rem,1.9vw,1.95rem);letter-spacing:-.025em;line-height:1.2
 .venue-info svg{margin-top:.18em}
 #venue,.registration-band .line-section{border:none}
 .registration-band{background:var(--ink);color:white}
-.registration-text p+p{margin-top:1rem}
-.registration-text .button{margin-top:2rem}
+.registration-band .line-section{grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:clamp(2.2rem,5.8vw,6.5rem)}
+.registration-info{margin-top:1.6rem;max-width:31ch;color:#e1e7ef;font-size:1.075rem}
+.registration-info p+p{margin-top:1rem}
+.registration-info strong{color:white}
+.registration-text{min-width:0}
+.registration-text .email-checklist{padding-left:1.5rem;margin:1.45rem 0;font-size:clamp(1.03rem,1.24vw,1.16rem)}
+.email-checklist li{padding-left:.44rem}
+.email-checklist li+li{margin-top:.75rem}
+.email-checklist li::marker{font-weight:650;color:#ff997d}
+.registration-text .address{overflow-wrap:anywhere;color:#ffb398;user-select:all}
+.registration-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.registration-links .button{margin:0;padding-inline:1.5rem}
+.registration-links .email-organizers{background:transparent;border:1px solid #c5d1dc}
+.registration-links .email-organizers:hover{background:#304961}
+@media(max-width:960px){
+  .registration-band .line-section{grid-template-columns:1fr;gap:1.5rem}
+  .registration-info{max-width:62ch;margin-top:1rem}
+  .registration-info p+p{margin-top:.6rem}
+}
+@media(max-width:650px){
+  .registration-links .button{width:100%}
+  .registration-text .email-checklist{padding-left:1.24rem}
+}
 .footer{justify-content:space-between;padding-block:2.75rem;gap:1.5rem}
 .footer p{font-size:.875rem;color:var(--muted)}
 .footer a:hover{color:var(--accent-dark)}
@@ -396,8 +417,7 @@ h3{font-size:clamp(1.45rem,1.9vw,1.95rem);letter-spacing:-.025em;line-height:1.2
         <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.6-8 12-8 12S4 15.6 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Shantou, China</span>
       </div>
       <div class="hero-bottom">
-        <!-- Change only this href to use another public registration form. -->
-        <a id="registration-link" href="https://action-now-guangdong.pluckychrysanthemum32.chatgpt.site/register" class="button" data-register>Register now</a>
+        <a href="#registration" class="button" data-register>Register now</a>
         <span id="deadline">Deadline <strong>January 25, 2027</strong></span>
       </div>
     </div>
@@ -433,11 +453,26 @@ h3{font-size:clamp(1.45rem,1.9vw,1.95rem);letter-spacing:-.025em;line-height:1.2
   </section>
   <section id="registration" class="registration-band" aria-labelledby="register-heading">
     <div class="wrap line-section">
-      <h2 id="register-heading">Registration</h2>
+      <div>
+        <h2 id="register-heading">Registration</h2>
+        <div class="registration-info">
+              <p>Register by <strong>January 25, 2027</strong>. Limited funding is available for travel and accommodation.</p>
+              <p>Invited speakers have one hour and can submit their title and abstract on the registration form.</p>
+            </div>
+      </div>
       <div class="registration-text">
-        <p>Register by <strong>January 25, 2027</strong>. Limited funding is available for travel and accommodation. You can request support on the registration form.</p>
-        <p>You can also propose a lightning talk of about 20 minutes. The exact length depends on the number of applicants. Invited speakers have one hour and can submit their title and abstract on the same form.</p>
-        <a class="button" href="#registration-link" data-register>Register now</a>
+        <p>If you have trouble opening the registration form, you can also register by sending an email to the organizers with the following information.</p>
+              <ol class="email-checklist">
+                <li>Your name, career stage and affiliation.</li>
+                <li>Whether you would like GTIIT to book your accommodation and, if so, your check-in and check-out dates. The longest possible stay is from <strong>Friday, February 26</strong> to <strong>Wednesday, March 3, 2027</strong>.</li>
+                <li>Whether you would like to apply for travel funding. If so, please state where you will be traveling from.</li>
+                <li>Whether you would like to give a short contributed talk of about 20–25 minutes. If so, please include the title and abstract of your proposed talk.</li>
+              </ol>
+              <p>Address your email to both organizers, Ilya Gekhtman (<span class="address">gekhtman@technion.ac.il</span>) and Nikita Kalinin (<span class="address">nikita.kalinin@gtiit.edu.cn</span>).</p>
+              <div class="registration-links">
+                <a href="https://action-now-guangdong.pluckychrysanthemum32.chatgpt.site/register" id="registration-link" class="button">Open registration form</a>
+                <a class="button email-organizers" href="mailto:gekhtman@technion.ac.il,nikita.kalinin@gtiit.edu.cn?subject=Registration%20for%20Action%20Now%3A%20Guangdong%20edition&amp;body=Dear%20Ilya%20and%20Nikita%2C%0D%0A%0D%0AI%20would%20like%20to%20register%20for%20Action%20Now%3A%20Guangdong%20edition%20at%20GTIIT.%0D%0A%0D%0A1.%20Name%2C%20career%20stage%20and%20affiliation%0D%0A%0D%0AName%3A%0D%0ACareer%20stage%3A%0D%0AAffiliation%3A%0D%0A%0D%0A2.%20Accommodation%0D%0A%0D%0AWould%20you%20like%20GTIIT%20to%20book%20your%20accommodation%20%28yes%2Fno%29%3F%0D%0AIf%20yes%2C%20check-in%20and%20check-out%20dates%20%28February%2026%20to%20March%203%2C%202027%29%3A%0D%0A%0D%0A3.%20Travel%20funding%0D%0A%0D%0AWould%20you%20like%20to%20apply%20for%20travel%20funding%20%28yes%2Fno%29%3F%0D%0AIf%20yes%2C%20where%20will%20you%20be%20traveling%20from%3F%0D%0A%0D%0A4.%20Contributed%20talk%0D%0A%0D%0AWould%20you%20like%20to%20give%20a%2020%E2%80%9325%20minute%20contributed%20talk%20%28yes%2Fno%29%3F%0D%0AIf%20yes%2C%20proposed%20title%20and%20abstract%3A%0D%0A%0D%0ABest%20regards%2C%0D%0A">Email both organizers</a>
+              </div>
       </div>
     </div>
   </section>
@@ -468,17 +503,14 @@ h3{font-size:clamp(1.45rem,1.9vw,1.95rem);letter-spacing:-.025em;line-height:1.2
     for (const a of nav.links || nav.querySelectorAll('a')) {
       if (document.querySelector(a.hash).getBoundingClientRect().top < window.innerHeight*.33) active = a.hash;
     }
-    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight-2) active='#venue';
+    if(document.getElementById('registration').getBoundingClientRect().top < window.innerHeight*.33) active='';
     nav.querySelectorAll('a').forEach(a=>{
       if(a.hash===active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
     });
   }
   highlight();
   window.addEventListener('scroll',highlight,{passive:true});
-  const link = document.getElementById('registration-link');
-  const url = link.href;
   const until = Date.parse('2027-01-26T00:00:00+08:00');
-  document.querySelectorAll('[data-register]').forEach(a=>a.href=url);
   function refreshDeadline(){
     if (Date.now()<until) return;
     document.getElementById('deadline').hidden=true;
@@ -486,6 +518,7 @@ h3{font-size:clamp(1.45rem,1.9vw,1.95rem);letter-spacing:-.025em;line-height:1.2
       a.href='#registration';
       a.textContent = a.classList.contains('header-cta') ? 'Registration' : 'Registration closed';
     });
+    document.querySelector('.registration-info').hidden=true;
     const details=document.querySelector('.registration-text');
     details.textContent='Registration closed on January 25, 2027.';
   }
